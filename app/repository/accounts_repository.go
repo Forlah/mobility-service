@@ -13,6 +13,7 @@ type accountsRepository struct {
 //go:generate mockgen -source=accounts_repository.go -destination=../mocks/accounts_repository_mock.go -package=mocks
 type AccountsStore interface {
 	GetAccountByCustomerID(customer_id string) (*models.Account, error)
+	UpdateAccountBalance(id uint, balance int64) error
 }
 
 func NewAccountsRepository(db *gorm.DB) *accountsRepository {
@@ -30,4 +31,15 @@ func (r *accountsRepository) GetAccountByCustomerID(customer_id string) (*models
 	}
 
 	return &account, nil
+}
+
+func (r *accountsRepository) UpdateAccountBalance(id uint, balance int64) error {
+	var account models.Account
+
+	err := r.db.Model(&account).
+		Where("id = ?", id).
+		UpdateColumn("balance", balance).
+		Error
+
+	return err
 }

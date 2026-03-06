@@ -6,5 +6,5 @@ CREATE TABLE IF NOT EXISTS transactions (
     status VARCHAR(50) NOT NULL,
     transaction_reference VARCHAR(150) NOT NULL,
     repayment_date VARCHAR(150) NOT NULL,
-    created_at TIMESTAMP DEFAULT NOW()
+    created_at TIMESTAMP NOT NULL
 );

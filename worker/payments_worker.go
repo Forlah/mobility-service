@@ -2,7 +2,7 @@ package worker
 
 import (
 	"log"
-	"mobility-app/api"
+	"mobility-app/app/api"
 	"mobility-app/service"
 )
 
@@ -17,7 +17,7 @@ func RunPaymentWorkers(queueSize chan api.PaymentNotificationRequest, paymentSrv
 func worker(queueSize chan api.PaymentNotificationRequest, paymentSrc *service.PaymentService) {
 	for pay := range queueSize {
 		if err := paymentSrc.ProcessRepaymentRequest(pay); err != nil {
-			log.Println("Payment  processing failed: transaction_reference: ", pay.TransactionReference)
+			log.Println("Payment  processing failed: transaction_reference: error:", pay.TransactionReference, err.Error())
 		}
 	}
 

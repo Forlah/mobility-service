@@ -4,8 +4,10 @@ import (
 	"context"
 	"fmt"
 	"log"
-	"mobility-app/api"
-	"mobility-app/api/payments"
+	"mobility-app/app/api"
+	"mobility-app/app/api/accounts"
+	"mobility-app/app/api/payments"
+	"mobility-app/app/api/transactions"
 	"mobility-app/app/repository"
 	"mobility-app/service"
 	"mobility-app/worker"
@@ -43,6 +45,8 @@ func main() {
 
 	// Initialize handlers
 	paymentsHandler := payments.NewPaymentsHandler(accountsRepo, transactionsRepo, paymentQueue)
+	transactionsHandler := transactions.NewTransactionsHandler(transactionsRepo)
+	accountsHandler := accounts.NewAccountsHandler(accountsRepo)
 
 	paymentService := service.NewPaymentService(accountsRepo, transactionsRepo)
 
@@ -55,6 +59,8 @@ func main() {
 	mux := http.NewServeMux()
 
 	mux.HandleFunc("POST /payments", paymentsHandler.HandleCustomerPaymentNotification)
+	mux.HandleFunc("GET /transactions/{transaction_reference}", transactionsHandler.HandleGetByTransactionReference)
+	mux.HandleFunc("GET /accounts/{customer_id}", accountsHandler.HandleGetByCustomerID)
 
 	// Set up the HTTP server
 	srv := &http.Server{
