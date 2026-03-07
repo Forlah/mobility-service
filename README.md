@@ -1,6 +1,6 @@
 # Mobility Service
 
-A Go-based payment processing microservice that handles customer payment notifications, manages account balances, and records transactions. Incoming payments are validated and processed asynchronously via a concurrent worker pool.
+A Go-based payment processing microservice that handles customer payment notifications for asset repayments, manages account balances, and records transactions. Incoming payments are validated and processed asynchronously via a concurrent worker pool.
 
 ## Tech Stack
 
@@ -36,7 +36,7 @@ make tidy
 make seed
 ```
 
-This creates the `accounts` and `transactions` tables and inserts three sample accounts (`GIG0001`, `GIG0002`, `GIG0003`) each with a balance of **1,000,000** (stored in cents).
+This creates the `accounts` and `transactions` tables and inserts three sample accounts (`GIG0001`, `GIG0002`, `GIG0003`) each with a balance of **NGN 1,000,000** (stored in kobo).
 
 ### 4. Start the server
 
