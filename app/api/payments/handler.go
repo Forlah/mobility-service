@@ -39,11 +39,6 @@ func (h *PaymentsHandler) validateTransactionDate(transactionDate string) bool {
 		return false
 	}
 
-	if dateTime.Before(time.Now().UTC()) {
-		log.Printf("Transaction date is older than current date: %s", transactionDate)
-		return false
-	}
-
 	return true
 }
 

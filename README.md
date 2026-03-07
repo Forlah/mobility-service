@@ -2,6 +2,9 @@
 
 A Go-based payment processing microservice that handles customer payment notifications for asset repayments, manages account balances, and records transactions. Incoming payments are validated and processed asynchronously via a concurrent worker pool.
 
+## Approach
+This service uses a layered design architecture which gives separation of concerns across four layers i.e HTTP, Service , Repository and Async Worker pool layers respectively. Hence code is testable and meets good code quality. With the help of worker pool and concurrency the payment service is built to handle large traffic influx within a short period .
+
 ## Tech Stack
 
 - **Language:** Go 1.25
