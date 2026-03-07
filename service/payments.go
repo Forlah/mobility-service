@@ -44,12 +44,20 @@ func (p PaymentService) ProcessRepaymentRequest(repaymentRequest api.PaymentNoti
 	if transactionAmountErr != nil {
 		log.Printf("Error parsing transaction amount transaction_reference: %s", repaymentRequest.TransactionReference)
 
-		return err
+		return transactionAmountErr
 	}
 
 	newBalance := customerAccount.Balance - (transactionAmountInt * 100)
 
-	p.accountsStore.UpdateAccountBalance(customerAccount.ID, newBalance)
+	if err := p.accountsStore.UpdateAccountBalance(customerAccount.ID, newBalance); err != nil {
+		log.Printf("Error updating account balance: %s", err)
+		return err
+	}
 
-	return p.transactionsStore.CreateTransaction(p.mapRequestToTransaction(customerAccount.ID, transactionAmountInt, repaymentRequest))
+	if err := p.transactionsStore.CreateTransaction(p.mapRequestToTransaction(customerAccount.ID, transactionAmountInt, repaymentRequest)); err != nil {
+		log.Printf("Error creating transaction: %s", err)
+		return err
+	}
+
+	return nil
 }
