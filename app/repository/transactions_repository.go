@@ -10,7 +10,7 @@ type transactionRepository struct {
 	db *gorm.DB
 }
 
-//go:generate mockgen -source=accounts_repository.go -destination=../mocks/accounts_repository_mock.go -package=mocks
+//go:generate mockgen -source=transactions_repository.go -destination=../mocks/transactions_repository_mock.go -package=mocks
 type TransactionStore interface {
 	CreateTransaction(dbTransaction *models.Transaction) error
 	GetTransactionByReference(transaction_reference string) (*models.Transaction, error)
@@ -36,6 +36,9 @@ func (r *transactionRepository) GetTransactionByReference(transaction_reference 
 	if err := r.db.
 		Where("transaction_reference = ?", transaction_reference).
 		First(&transaction).Error; err != nil {
+		if err == gorm.ErrRecordNotFound {
+			return nil, nil
+		}
 
 		return nil, err
 	}

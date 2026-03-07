@@ -91,12 +91,19 @@ func (h *PaymentsHandler) HandleCustomerPaymentNotification(w http.ResponseWrite
 		return
 	}
 
-	if _, err := h.accountsStore.GetAccountByCustomerID(payload.CustomerID); err != nil {
+	account, err := h.accountsStore.GetAccountByCustomerID(payload.CustomerID)
+	if err != nil || account == nil {
 		api.ErrorResponse(w, http.StatusNotFound, "Account not found")
 		return
 	}
 
-	if _, err := h.transactionsStore.GetTransactionByReference(payload.TransactionReference); err == nil {
+	transaction, err := h.transactionsStore.GetTransactionByReference(payload.TransactionReference)
+	if err != nil {
+		api.ErrorResponse(w, http.StatusInternalServerError, "Error checking transaction reference")
+		return
+	}
+
+	if transaction != nil {
 		api.ErrorResponse(w, http.StatusConflict, "Transaction reference already exists")
 		return
 	}

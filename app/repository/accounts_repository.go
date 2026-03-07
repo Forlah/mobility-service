@@ -27,6 +27,11 @@ func (r *accountsRepository) GetAccountByCustomerID(customer_id string) (*models
 	if err := r.db.
 		Where("customer_id = ?", customer_id).
 		First(&account).Error; err != nil {
+
+		if err == gorm.ErrRecordNotFound {
+			return nil, nil
+		}
+
 		return nil, err
 	}
 
